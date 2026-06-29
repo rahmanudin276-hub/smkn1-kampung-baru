@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - SMK N 1 KAMPUNG BARU</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #ffc107;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-color);
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* Navigasi */
+        .navbar {
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #ffffff;
+        }
+
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition-speed);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* Dekorasi Bagian */
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -12px;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: #cbd5e1;
+            padding: 60px 0 30px;
+        }
+
+        footer h5 {
+            color: #ffffff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#0d47a1"/>
+                    <path d="M20 8L31 15V25L20 32L9 25V15L20 8Z" fill="#ffc107"/>
+                    <path d="M20 12L28 17V23L20 28L12 23V17L20 12Z" fill="#0d47a1"/>
+                    <path d="M20 15L23 21H17L20 15Z" fill="#ffffff"/>
+                </svg>
+                <div class="ms-2">
+                    <span class="d-block fw-bold text-primary lh-1">SMK NEGERI 1</span>
+                    <small class="text-muted fw-semibold tracking-wider">KAMPUNG BARU</small>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="tentang.html">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="katalog.html">Katalog Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bayar.html">Simulasi Bayar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak.html">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- Header Tentang -->
+        <div class="bg-primary text-white py-5 mb-5 text-center">
+            <div class="container">
+                <h1 class="fw-bold">Mengenal Lebih Dekat</h1>
+                <p class="lead mb-0">Sejarah, Visi, Misi & Fasilitas SMK Negeri 1 Kampung Baru</p>
+            </div>
+        </div>
+
+        <!-- Visi & Misi -->
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="bg-white p-5 rounded-4 shadow-sm h-100 border-start border-5 border-primary">
+                        <h3 class="fw-bold text-primary mb-4"><i class="fa-solid fa-eye me-2"></i> Visi Kami</h3>
+                        <p class="lead text-dark font-italic">"Menjadi SMK pusat keunggulan terdepan di Indonesia yang berdaya saing global, menghasilkan lulusan religius, berintegritas, mandiri, dan berjiwa wirausaha."</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-white p-5 rounded-4 shadow-sm h-100 border-start border-5 border-warning">
+                        <h3 class="fw-bold text-warning mb-4"><i class="fa-solid fa-bullseye me-2"></i> Misi Kami</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-3 d-flex align-items-start">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-2"></i>
+                                <span>Menanamkan nilai-nilai keimanan dan budi pekerti luhur di setiap aspek pengajaran.</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-start">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-2"></i>
+                                <span>Mengembangkan kurikulum yang responsif terhadap kemajuan sains dan teknologi industri modern.</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-start">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-2"></i>
+                                <span>Menguatkan kemitraan strategis dengan Dunia Usaha dan Dunia Industri (DUDI) berskala nasional.</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-start">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-2"></i>
+                                <span>Mewujudkan lingkungan belajar berwawasan hijau yang asri dan aman (Zero Waste Green Campus).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sejarah Sekolah -->
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=800&auto=format&fit=crop" class="img-fluid rounded-4 shadow" alt="Sekolah Kami">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="fw-bold text-primary mb-3">Sejarah Singkat</h2>
+                    <p class="text-muted">Didirikan pada tahun 2010 dengan nama SMK N 1 Kampung Baru untuk menjawab tingginya kebutuhan tenaga kerja trampil di wilayah industri Kampung Baru. Bermula dari 2 program studi di ruang gedung sederhana, kini sekolah kami telah tumbuh pesat dengan 5 jurusan unggulan bersertifikasi.</p>
+                    <p class="text-muted">Melalui komitmen para pendidik dan dukungan pemerintah daerah, SMK N 1 Kampung Baru kini menyandang status sebagai <strong>Sekolah Pusat Keunggulan (Center of Excellence)</strong> dengan fasilitas mutakhir yang menyerupai lingkungan kerja industri.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sarana & Prasarana -->
+        <div class="bg-light py-5">
+            <div class="container">
+                <h2 class="text-center section-title">Sarana & Prasarana Unggulan</h2>
+                <div class="row g-4 text-center">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                            <i class="fa-solid fa-flask-vial fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold">Laboratorium Komputer</h5>
+                            <p class="text-muted small">Lab modern dengan koneksi internet Gigabit untuk software development dan multimedia.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                            <i class="fa-solid fa-oil-well fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold">Bengkel Otomotif</h5>
+                            <p class="text-muted small">Bengkel standar bengkel resmi mobil nasional lengkap dengan lift hidrolik dan scanner injeksi.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                            <i class="fa-solid fa-book-open-reader fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold">Perpustakaan Digital</h5>
+                            <p class="text-muted small">Ribuan koleksi buku digital, e-journal, dan ruang diskusi ber-AC yang nyaman.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                            <i class="fa-solid fa-users-gear fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold">Lembaga Sertifikasi</h5>
+                            <p class="text-muted small">LSP-P1 mandiri berlisensi BNSP untuk proses sertifikasi kompetensi siswa langsung di sekolah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5 mb-3">
+                    <div class="d-flex align-items-center mb-3">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="#ffffff"/>
+                            <path d="M20 8L31 15V25L20 32L9 25V15L20 8Z" fill="#ffc107"/>
+                            <path d="M20 12L28 17V23L20 28L12 23V17L20 12Z" fill="#0d47a1"/>
+                        </svg>
+                        <h5 class="fw-bold text-white ms-2 mb-0">SMK N 1 KAMPUNG BARU</h5>
+                    </div>
+                    <p class="small text-muted">Lembaga vokasi unggulan yang fokus pada integrasi dunia industri global guna menyiapkan generasi muda yang berdaya saing dan unggul secara moral spiritual.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <h5 class="text-white mb-3">Tautan Cepat</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-muted text-decoration-none">Beranda</a></li>
+                        <li class="mb-2"><a href="tentang.html" class="text-muted text-decoration-none">Tentang Kami</a></li>
+                        <li class="mb-2"><a href="katalog.html" class="text-muted text-decoration-none">Katalog Jurusan</a></li>
+                        <li class="mb-2"><a href="bayar.html" class="text-muted text-decoration-none">Portal Bayar</a></li>
+                        <li class="mb-2"><a href="kontak.html" class="text-muted text-decoration-none">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <h5 class="text-white mb-3">Jam Layanan Sekolah</h5>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><strong class="text-white">Senin - Kamis:</strong> 07:00 - 15:30 WIB</li>
+                        <li class="mb-2"><strong class="text-white">Jumat:</strong> 07:00 - 14:30 WIB</li>
+                        <li class="mb-2"><strong class="text-white">Sabtu - Minggu:</strong> Libur</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small text-muted mb-0">&copy; 2026 SMK N 1 Kampung Baru. Seluruh Hak Cipta Dilindungi.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="small text-muted mb-0">Dirancang secara Profesional &amp; Responsif.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

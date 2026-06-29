@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Simulasi Pembayaran - SMK N 1 KAMPUNG BARU</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #ffc107;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-color);
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* Navigasi */
+        .navbar {
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #ffffff;
+        }
+
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition-speed);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: #cbd5e1;
+            padding: 60px 0 30px;
+        }
+
+        footer h5 {
+            color: #ffffff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#0d47a1"/>
+                    <path d="M20 8L31 15V25L20 32L9 25V15L20 8Z" fill="#ffc107"/>
+                    <path d="M20 12L28 17V23L20 28L12 23V17L20 12Z" fill="#0d47a1"/>
+                    <path d="M20 15L23 21H17L20 15Z" fill="#ffffff"/>
+                </svg>
+                <div class="ms-2">
+                    <span class="d-block fw-bold text-primary lh-1">SMK NEGERI 1</span>
+                    <small class="text-muted fw-semibold tracking-wider">KAMPUNG BARU</small>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tentang.html">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="katalog.html">Katalog Jurusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="bayar.html">Simulasi Bayar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak.html">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- Header Bayar -->
+        <div class="bg-primary text-white py-5 mb-5 text-center">
+            <div class="container">
+                <h1 class="fw-bold">Portal Simulasi Pembayaran Sekolah</h1>
+                <p class="lead mb-0">Sistem informasi untuk melihat tagihan pendidikan dan simulasi proses bayar mandiri secara instan</p>
+            </div>
+        </div>
+
+        <!-- Form Pencarian NISN & Pembayaran -->
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="bg-white p-4 rounded-4 shadow-sm border border-light">
+                        <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-id-card me-2"></i> 1. Cek Tagihan Siswa</h4>
+                        <form id="billing-search-form" onsubmit="event.preventDefault(); handleBillingSearch();">
+                            <div class="mb-3">
+                                <label for="nisn-input" class="form-label text-dark fw-medium">Masukkan NISN Siswa</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa-solid fa-hashtag text-muted"></i></span>
+                                    <input type="text" class="form-control" id="nisn-input" placeholder="Contoh: 009817265" required pattern="[0-9]{5,10}" title="Masukkan angka NISN dengan benar (5-10 digit)">
+                                </div>
+                                <small class="text-muted">Gunakan angka acak apa saja untuk simulasi.</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Cari Data Tagihan <i class="fa-solid fa-magnifying-glass ms-1"></i></button>
+                        </form>
+                    </div>
+
+                    <!-- Card Detail Siswa -->
+                    <div id="student-bill-card" class="bg-white p-4 rounded-4 shadow-sm mt-4 border-start border-5 border-success d-none">
+                        <h5 class="fw-bold text-success mb-3"><i class="fa-solid fa-circle-check"></i> Data Ditemukan</h5>
+                        <table class="table table-sm table-borderless small mb-0">
+                            <tr><td class="fw-bold">Nama Lengkap</td><td>: <span id="bill-name">Agus Setiawan</span></td></tr>
+                            <tr><td class="fw-bold">Kelas / Jurusan</td><td>: <span id="bill-class">XII PPLG 1</span></td></tr>
+                            <tr><td class="fw-bold">Total Tagihan (SPP)</td><td>: <span class="text-danger fw-bold" id="bill-amount">Rp 350,000</span></td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="bg-white p-4 rounded-4 shadow-sm border border-light">
+                        <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-credit-card me-2"></i> 2. Langkah Pembayaran Virtual Account</h4>
+                        
+                        <form id="sim-payment-form" onsubmit="event.preventDefault(); startPaymentSim();">
+                            <div class="mb-3">
+                                <label class="form-label text-dark fw-medium">Pilih Metode Pembayaran</label>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <input type="radio" class="btn-check" name="paymentMethod" id="bank-bri" value="BRI Virtual Account" checked>
+                                        <label class="btn btn-outline-secondary w-100 py-3 text-start d-flex align-items-center" for="bank-bri">
+                                            <i class="fa-solid fa-building-columns me-2"></i> BRI VA
+                                        </label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="radio" class="btn-check" name="paymentMethod" id="bank-bni" value="BNI Virtual Account">
+                                        <label class="btn btn-outline-secondary w-100 py-3 text-start d-flex align-items-center" for="bank-bni">
+                                            <i class="fa-solid fa-building-columns me-2"></i> BNI VA
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="bill-select" class="form-label text-dark fw-medium">Jenis Pembayaran</label>
+                                <select class="form-select" id="bill-select" required>
+                                    <option value="SPP">Uang SPP Semester Ganjil (Rp 350.000)</option>
+                                    <option value="DSP">Uang Gedung / Komite Mandiri (Rp 1.200.000)</option>
+                                    <option value="Lainnya">Uang Seragam & Atribut Praktik (Rp 650.000)</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-success btn-lg w-100">Bayar Sekarang (Simulasi) <i class="fa-solid fa-wallet ms-1"></i></button>
+                        </form>
+
+                        <!-- Hasil Simulasi Bayar -->
+                        <div id="payment-success-card" class="mt-4 p-4 rounded-4 bg-success-subtle border border-success d-none">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success text-white p-2 rounded-circle me-3">
+                                    <i class="fa-solid fa-check fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold text-success mb-0">Simulasi Transaksi Sukses!</h5>
+                                    <small class="text-muted">Hanya untuk pengujian sistem sekolah</small>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded-3 small">
+                                <p class="mb-1"><strong>Nomor VA (Virtual Account):</strong> <span class="text-primary font-monospace" id="va-number">88019283748293</span></p>
+                                <p class="mb-1"><strong>Jumlah Transfer:</strong> <span class="text-danger fw-bold" id="va-total">Rp 350,000</span></p>
+                                <p class="mb-1"><strong>Status:</strong> <span class="badge bg-success">TERBAYAR</span></p>
+                                <p class="mb-0 text-muted mt-2"><i class="fa-solid fa-info-circle"></i> Sistem telah mencatat pembayaran ini secara otomatis di portal akademik siswa.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5 mb-3">
+                    <div class="d-flex align-items-center mb-3">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="#ffffff"/>
+                            <path d="M20 8L31 15V25L20 32L9 25V15L20 8Z" fill="#ffc107"/>
+                            <path d="M20 12L28 17V23L20 28L12 23V17L20 12Z" fill="#0d47a1"/>
+                        </svg>
+                        <h5 class="fw-bold text-white ms-2 mb-0">SMK N 1 KAMPUNG BARU</h5>
+                    </div>
+                    <p class="small text-muted">Lembaga vokasi unggulan yang fokus pada integrasi dunia industri global guna menyiapkan generasi muda yang berdaya saing dan unggul secara moral spiritual.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <h5 class="text-white mb-3">Tautan Cepat</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-muted text-decoration-none">Beranda</a></li>
+                        <li class="mb-2"><a href="tentang.html" class="text-muted text-decoration-none">Tentang Kami</a></li>
+                        <li class="mb-2"><a href="katalog.html" class="text-muted text-decoration-none">Katalog Jurusan</a></li>
+                        <li class="mb-2"><a href="bayar.html" class="text-muted text-decoration-none">Portal Bayar</a></li>
+                        <li class="mb-2"><a href="kontak.html" class="text-muted text-decoration-none">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <h5 class="text-white mb-3">Jam Layanan Sekolah</h5>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><strong class="text-white">Senin - Kamis:</strong> 07:00 - 15:30 WIB</li>
+                        <li class="mb-2"><strong class="text-white">Jumat:</strong> 07:00 - 14:30 WIB</li>
+                        <li class="mb-2"><strong class="text-white">Sabtu - Minggu:</strong> Libur</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small text-muted mb-0">&copy; 2026 SMK N 1 Kampung Baru. Seluruh Hak Cipta Dilindungi.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="small text-muted mb-0">Dirancang secara Profesional &amp; Responsif.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const listNamaSimulasi = ["Siti Rahmawati", "Budi Santoso", "Andi Wijaya", "Rian Hidayat", "Lina Marlina", "Taufik Rahman"];
+        const listJurusanSimulasi = ["X PPLG 1", "XI TKRO 2", "XII AKL 1", "XII DKV 3", "X AKL 2"];
+
+        function handleBillingSearch() {
+            const nisn = document.getElementById('nisn-input').value;
+            
+            const indexNama = Math.abs(nisn.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)) % listNamaSimulasi.length;
+            const indexJurusan = Math.abs(nisn.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)) % listJurusanSimulasi.length;
+            
+            const randomNama = listNamaSimulasi[indexNama];
+            const randomJurusan = listJurusanSimulasi[indexJurusan];
+
+            document.getElementById('bill-name').innerText = randomNama;
+            document.getElementById('bill-class').innerText = randomJurusan;
+            
+            const selectedBill = document.getElementById('bill-select').value;
+            if(selectedBill === "SPP") {
+                document.getElementById('bill-amount').innerText = "Rp 350,000";
+            } else if(selectedBill === "DSP") {
+                document.getElementById('bill-amount').innerText = "Rp 1,200,000";
+            } else {
+                document.getElementById('bill-amount').innerText = "Rp 650,000";
+            }
+
+            document.getElementById('student-bill-card').classList.remove('d-none');
+            document.getElementById('payment-success-card').classList.add('d-none');
+        }
+
+        document.getElementById('bill-select').addEventListener('change', (e) => {
+            const val = e.target.value;
+            const amountEl = document.getElementById('bill-amount');
+            if(val === "SPP") {
+                amountEl.innerText = "Rp 350,000";
+            } else if(val === "DSP") {
+                amountEl.innerText = "Rp 1,200,000";
+            } else {
+                amountEl.innerText = "Rp 650,000";
+            }
+        });
+
+        function startPaymentSim() {
+            const selectedBill = document.getElementById('bill-select').value;
+            const bankSelected = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            let nominal = "Rp 350,000";
+            if (selectedBill === "DSP") nominal = "Rp 1,200,000";
+            if (selectedBill === "Lainnya") nominal = "Rp 650,000";
+
+            const randomVA = "88019" + Math.floor(100000000 + Math.random() * 900000000);
+
+            document.getElementById('va-number').innerText = `${randomVA} (${bankSelected})`;
+            document.getElementById('va-total').innerText = nominal;
+
+            document.getElementById('payment-success-card').classList.remove('d-none');
+        }
+    </script>
+</body>
+</html>
